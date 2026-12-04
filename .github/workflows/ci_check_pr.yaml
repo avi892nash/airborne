@@ -125,6 +125,7 @@ jobs:
           required_files=(
             "airborne_sdk_iOS/hyper-ota/Airborne-Framework/Airborne.podspec"
             "airborne_sdk_android/version.properties"
+            "airborne_sdk_iOS/hyper-ota/Airborne/AirborneSwiftModel/AJPApplicationConstants.swift"
             "smithy/smithy-build.json"
           )
 
@@ -150,6 +151,17 @@ jobs:
 
           echo ""
           echo "✅ All required files are present!"
+
+      - name: Check iOS SDK version constant matches the podspec
+        shell: bash
+        run: |
+          podspec_version=$(sed -n "s/^  s.version *= *'\([^']*\)'.*/\1/p" airborne_sdk_iOS/hyper-ota/Airborne-Framework/Airborne.podspec)
+          constant_version=$(sed -n 's/.*AIRBORNE_SDK_VERSION = "\([^"]*\)".*/\1/p' airborne_sdk_iOS/hyper-ota/Airborne/AirborneSwiftModel/AJPApplicationConstants.swift)
+          if [ -z "$podspec_version" ] || [ "$podspec_version" != "$constant_version" ]; then
+            echo "❌ AIRBORNE_SDK_VERSION ($constant_version) must match the podspec version ($podspec_version)"
+            exit 1
+          fi
+          echo "✅ iOS SDK version $podspec_version"
 
   # test:
   #   name: Testing

@@ -41,6 +41,12 @@ import AirborneSwiftCore
     // MARK: - UserDefaults Keys
     public static var APP_VERSION_USER_DEFAULTS_KEY: String { "\(AJPIdentity.identifierPrefix).airborne.appVersion" }
 
+    // MARK: - SDK
+    /// Version of this SDK, sent on the release config request as `x-airborne-version`
+    /// (the same header the Android SDK sends). Kept in sync with the podspec version by
+    /// the release bump in `cog.toml`.
+    public static let AIRBORNE_SDK_VERSION = "0.51.2"
+
     // MARK: - Misc
     public static let APPL_MANAGER_SUB_CAT = "airborne"
 }

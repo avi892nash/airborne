@@ -36,6 +36,20 @@ Get a `TOKEN` via the [Authentication](/docs/api-reference/authentication) flow 
 
 Every response includes an `x-request-id` header (generated if you don't send one) for log correlation.
 
+### Headers sent by the SDKs
+
+The Android and iOS SDKs add these headers when they fetch the release config (`GET /release/{organisation}/{application}`):
+
+| Header | Description |
+| --- | --- |
+| `x-airborne-version` | Version of the Airborne SDK making the request, e.g. `0.52.0`. Sent by every Android SDK version and by iOS SDKs released after `0.51.2`; older iOS SDKs don't send it. |
+| `x-package-version` | Version of the package currently installed on the device. |
+| `x-config-version` | Version of the release config currently installed on the device. |
+| `x-os-version` | Operating system version of the device. |
+| `x-dimension` | The app's dimensions as `key1=value1;key2=value2`, when the app provides any. |
+
+The Android SDK also sends `x-release-config-version`, `x-client-id` and its own `User-Agent`. The iOS SDK also sends `x-network-type` and uses the system default `User-Agent`.
+
 ## Error responses
 
 All errors share one JSON shape:

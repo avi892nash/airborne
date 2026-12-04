@@ -1335,6 +1335,15 @@ async fn serve_release_handler(
     );
     info!("Context for serving release: {:?}", context);
 
+    // The Android and iOS SDKs send their own version as `x-airborne-version`; logging it
+    // shows which SDK versions are fetching each release. Absent from older iOS SDKs.
+    let sdk_version = req
+        .headers()
+        .get("x-airborne-version")
+        .and_then(|val| val.to_str().ok())
+        .unwrap_or("unknown");
+    info!("Airborne SDK version for serving release: {}", sdk_version);
+
     let workspace_handle = state.provider_registry.get_or_init(&workspace_name).await;
 
     let provider = workspace_handle.provider.clone();

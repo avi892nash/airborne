@@ -1186,6 +1186,7 @@ public typealias AJPReleaseConfigCompletionHandler = (AJPApplicationManifest?, E
         #endif
         request.setValue(self.package.version, forHTTPHeaderField: "x-package-version")
         request.setValue(self.config.version, forHTTPHeaderField: "x-config-version")
+        request.setValue(AJPApplicationConstants.AIRBORNE_SDK_VERSION, forHTTPHeaderField: "x-airborne-version")
         
         var dimensions = ""
         for (key, value) in self.releaseConfigHeaders {
